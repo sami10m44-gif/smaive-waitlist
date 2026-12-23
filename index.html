@@ -99,9 +99,15 @@ footer a{color:var(--muted)}
 
 <script>
 document.getElementById('signupForm').addEventListener('submit', function (e) {
+  sessionStorage.setItem('smaive_sent', '1');
   var btn = document.getElementById('btn');
   btn.disabled = true; btn.textContent = 'جاري الحجز…';
 });
+if (sessionStorage.getItem('smaive_sent') === '1') {
+  sessionStorage.removeItem('smaive_sent');
+  var m = document.getElementById('msg');
+  m.className = 'ok'; m.textContent = '✅ تم — حفظنا مكانك. بنرسل لك أول ما نطلق.';
+}
 </script>
 </body>
 </html>
