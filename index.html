@@ -61,10 +61,12 @@ footer a{color:var(--muted)}
   <div class="agents"><span>الميكانيكي</span><span>المرشد الصحي</span><span>المساعد القانوني</span></div>
 
   <div class="card">
-    <form id="signupForm" action="https://formsubmit.co/ajax/smaiveapp@gmail.com" method="POST">
+    <form id="signupForm" action="https://formsubmit.co/el/numuku" method="POST">
       <input type="hidden" name="_subject" value="سمايف — تسجيل جديد في التجربة المبكرة">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="source" value="waitlist · smaive">
+      <input type="hidden" name="name" value="سمايف — قائمة انتظار التجربة المبكرة">
+      <input type="hidden" name="_next" value="https://sami10m44-gif.github.io/smaive-waitlist/thanks.html">
 
       <label for="email">بريدك الإلكتروني</label>
       <input id="email" type="email" name="email" placeholder="name@example.com" required autocomplete="email">
@@ -96,24 +98,9 @@ footer a{color:var(--muted)}
 </footer>
 
 <script>
-document.getElementById('signupForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const msg = document.getElementById('msg'), btn = document.getElementById('btn');
-  btn.disabled = true; btn.textContent = 'جاري الحجز…'; msg.textContent = ''; msg.className = '';
-  try {
-    const r = await fetch(e.target.action, {method:'POST', body:new FormData(e.target), headers:{'Accept':'application/json'}});
-    const d = await r.json();
-    if (d.success === 'true' || d.success === true) {
-      msg.className = 'ok'; msg.textContent = '✅ تم — حفظنا مكانك. بنرسل لك أول ما نطلق.';
-      e.target.reset();
-    } else {
-      msg.className = 'err'; msg.textContent = '⚠️ ما قدرنا نحفظ بريدك. جرب مرة ثانية، أو راسلنا: smaiveapp@gmail.com';
-    }
-  } catch (err) {
-    msg.className = 'err'; msg.textContent = '⚠️ مشكلة في الاتصال. جرب مرة ثانية.';
-  } finally {
-    btn.disabled = false; btn.textContent = 'احجز مكانك في التجربة المبكرة';
-  }
+document.getElementById('signupForm').addEventListener('submit', function (e) {
+  var btn = document.getElementById('btn');
+  btn.disabled = true; btn.textContent = 'جاري الحجز…';
 });
 </script>
 </body>
